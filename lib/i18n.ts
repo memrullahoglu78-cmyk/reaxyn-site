@@ -10,7 +10,7 @@ export const company = {
 };
 
 const tr = {
-  nav: { catalog: 'Katalog', initiators: 'Radikal Başlatıcılar', synthesis: 'Özel Sentez', consulting: 'Danışmanlık', about: 'Hakkımızda', contact: 'İletişim' },
+  nav: { catalog: 'Katalog', synthesis: 'Özel Sentez', consulting: 'Danışmanlık', about: 'Hakkımızda', contact: 'İletişim' },
   quoteList: 'Teklif listesi',
   tagline: 'Fine chemicals · Custom synthesis · Consulting',
   heroTitle: 'Araştırmanız için doğru molekül, doğru saflıkta.',
@@ -40,6 +40,7 @@ const tr = {
   results: 'ürün',
   noResults: 'Aramanızla eşleşen ürün yok. Aradığınız molekülü özel sentez ile üretebiliriz.',
   catNo: 'Katalog no',
+  menuEmpty: 'Bu kategorinin ürünleri yakında eklenecek.',
   structure: 'yapı formülü',
   product: 'Ürün',
   cas: 'CAS',
@@ -89,7 +90,7 @@ const tr = {
 type Dict = typeof tr;
 
 const en: Dict = {
-  nav: { catalog: 'Catalog', initiators: 'Radical Initiators', synthesis: 'Custom Synthesis', consulting: 'Consulting', about: 'About', contact: 'Contact' },
+  nav: { catalog: 'Catalog', synthesis: 'Custom Synthesis', consulting: 'Consulting', about: 'About', contact: 'Contact' },
   quoteList: 'Quote list',
   tagline: 'Fine chemicals · Custom synthesis · Consulting',
   heroTitle: 'The right molecule, at the right purity, for your research.',
@@ -119,6 +120,7 @@ const en: Dict = {
   results: 'products',
   noResults: 'No products match your search. We can make the molecule you need by custom synthesis.',
   catNo: 'Cat. no',
+  menuEmpty: 'Products in this category are coming soon.',
   structure: 'structure',
   product: 'Product',
   cas: 'CAS',

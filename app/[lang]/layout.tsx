@@ -5,6 +5,7 @@ import { Header } from '@/components/Header';
 import { Logo } from '@/components/Logo';
 import { QuoteProvider } from '@/components/QuoteProvider';
 import { company, isLang, langs, t } from '@/lib/i18n';
+import { getCategories, getProducts } from '@/lib/catalog';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -24,6 +25,15 @@ export default async function LangLayout({ children, params }: { children: React
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const d = t(lang);
+  const products = getProducts();
+  const menu = getCategories().map((c) => ({
+    slug: c.slug,
+    name: c.name[lang],
+    products: products.filter((p) => p.category === c.slug).map((p) => ({
+      code: p.code, cas: p.cas, structure: p.structure,
+      name: p.name[lang].split(' (')[0],
+    })),
+  }));
   return (
     <html lang={lang}>
       <head>
@@ -33,7 +43,7 @@ export default async function LangLayout({ children, params }: { children: React
       </head>
       <body>
         <QuoteProvider>
-          <Header lang={lang} d={d} />
+          <Header lang={lang} d={d} menu={menu} />
           <main>{children}</main>
           <footer className="site-footer">
             <div className="container footer-row">

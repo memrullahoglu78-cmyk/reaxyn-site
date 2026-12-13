@@ -3,10 +3,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { Logo } from './Logo';
+import { CatalogMenu, type MenuCategory } from './CatalogMenu';
 import { useQuote } from './QuoteProvider';
 import type { Dict, Lang } from '@/lib/i18n';
 
-export function Header({ lang, d }: { lang: Lang; d: Dict }) {
+export function Header({ lang, d, menu }: { lang: Lang; d: Dict; menu: MenuCategory[] }) {
   const pathname = usePathname() || `/${lang}/`;
   const { items } = useQuote();
   const [open, setOpen] = useState(false);
@@ -14,8 +15,6 @@ export function Header({ lang, d }: { lang: Lang; d: Dict }) {
   const switchHref = pathname.replace(/^\/(tr|en)(?=\/|$)/, `/${other}`);
   const count = items.reduce((n, x) => n + x.qty, 0);
   const nav = [
-    ['catalog', d.nav.catalog],
-    ['catalog/radical-initiators', d.nav.initiators],
     ['custom-synthesis', d.nav.synthesis],
     ['consulting', d.nav.consulting],
     ['about', d.nav.about],
@@ -27,6 +26,7 @@ export function Header({ lang, d }: { lang: Lang; d: Dict }) {
         <Link href={`/${lang}/`} className="brand"><Logo height={40} dotColor="var(--accent)" /><span>REAXYN</span></Link>
         <button className="menu-btn" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{d.menu}</button>
         <nav id="main-nav" aria-label={d.menu} className={open ? 'nav open' : 'nav'}>
+          <CatalogMenu lang={lang} label={d.nav.catalog} allLabel={d.allCatalog} emptyLabel={d.menuEmpty} categories={menu} onNavigate={() => setOpen(false)} />
           {nav.map(([slug, label]) => (
             <Link key={slug} href={`/${lang}/${slug}/`} onClick={() => setOpen(false)}>{label}</Link>
           ))}
