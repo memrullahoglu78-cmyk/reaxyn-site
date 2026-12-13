@@ -1,0 +1,53 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseCsv } from './csv';
+import type { Lang } from './i18n';
+
+export type Category = { slug: string; name: Record<Lang, string>; desc: Record<Lang, string> };
+export type PackSize = { size: string; priceTry: number | null };
+export type Product = {
+  code: string;
+  category: string;
+  name: Record<Lang, string>;
+  description: Record<Lang, string>;
+  cas: string;
+  formula: string;
+  mw: string;
+  purity: string;
+  sizes: PackSize[];
+  restricted: boolean;
+};
+
+const dataDir = path.join(process.cwd(), 'data');
+const read = (f: string) => parseCsv(fs.readFileSync(path.join(dataDir, f), 'utf8'));
+
+export function getCategories(): Category[] {
+  return read('categories.csv').map((r) => ({
+    slug: r.slug,
+    name: { tr: r.name_tr, en: r.name_en },
+    desc: { tr: r.desc_tr, en: r.desc_en },
+  }));
+}
+
+export function getProducts(): Product[] {
+  return read('products.csv').map((r) => {
+    const sizes = r.sizes.split('|').map((s) => s.trim()).filter(Boolean);
+    const prices = (r.prices_try || '').split('|').map((p) => p.trim());
+    return {
+      code: r.code,
+      category: r.category,
+      name: { tr: r.name_tr, en: r.name_en || r.name_tr },
+      description: { tr: r.description_tr, en: r.description_en || r.description_tr },
+      cas: r.cas,
+      formula: r.formula,
+      mw: r.mw,
+      purity: r.purity,
+      sizes: sizes.map((size, i) => ({ size, priceTry: prices[i] ? Number(prices[i].replace(',', '.')) : null })),
+      restricted: /^(1|true|evet|yes)$/i.test(r.restricted || ''),
+    };
+  });
+}
+
+export function getProduct(code: string) {
+  return getProducts().find((p) => p.code.toLowerCase() === code.toLowerCase());
+}

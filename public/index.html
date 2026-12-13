@@ -1,0 +1,9 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>REAXYN</title>
+<script>
+  // reaxyn.com -> English, reaxyn.com.tr (and anything else) -> Turkish
+  var h = location.hostname;
+  location.replace((/\.com$/.test(h) ? '/en/' : '/tr/') + location.search);
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/tr/"></noscript>
+</head><body><a href="/tr/">Türkçe</a> · <a href="/en/">English</a></body></html>

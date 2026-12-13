@@ -1,0 +1,5 @@
+code,category,name_tr,name_en,cas,formula,mw,purity,sizes,prices_try,description_tr,description_en,restricted
+RX-10001,building-blocks,4-Bromobenzaldehit,4-Bromobenzaldehyde,1122-91-4,C7H5BrO,185.02,≥98%,1 g|5 g|25 g,,Suzuki ve Wittig reaksiyonları için aril aldehit yapı taşı.,Aryl aldehyde building block for Suzuki and Wittig chemistry.,
+RX-10002,click-chemistry,Propargilamin,Propargylamine,2450-71-7,C3H5N,55.08,≥98%,1 g|5 g|25 g,,Terminal alkin içeren amin; click kimyası bağlayıcısı.,Terminal alkyne amine; a click chemistry linker.,
+RX-10003,heterocycles,2-Aminopiridin,2-Aminopyridine,504-29-0,C5H6N2,94.12,≥99%,5 g|25 g|100 g,,Heterosiklik sentezlerde başlangıç maddesi.,Starting material for heterocycle synthesis.,
+RX-10004,catalysts-ligands,Bakır(I) iyodür,Copper(I) iodide,7681-65-4,CuI,190.45,≥99.5%,5 g|25 g|100 g,,CuAAC ve Ullmann kenetlenmeleri için katalizör.,Catalyst for CuAAC and Ullmann couplings.,
