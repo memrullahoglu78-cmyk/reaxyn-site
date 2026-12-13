@@ -12,6 +12,7 @@ export function toCard(p: Product, lang: Lang) {
     name: p.name[lang],
     cas: p.cas,
     purity: p.purity,
+    structure: p.structure,
     sizes: p.sizes.map((s) => s.size),
     fromPrice: cheapest ? `${cheapest.size}: ${formatPrice(cheapest.price, lang, cheapest.currency)}` : t(lang).onRequest,
     searchText: [p.code, p.name.tr, p.name.en, p.cas, p.formula].join(' ').toLowerCase(),

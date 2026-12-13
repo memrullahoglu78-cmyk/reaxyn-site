@@ -22,3 +22,10 @@ npm start       # out/ klasörünü yerelde gösterir
 - Build komutu: `npm run build`, çıktı klasörü: `out`
 - Formlar `functions/api/request.js` ile e-posta olarak gelir. Cloudflare'de `RESEND_API_KEY` ve `TO_EMAIL` değişkenleri tanımlanana kadar site ziyaretçiye e-posta adresini gösterir.
 - `reaxyn.com.tr` Türkçe, `reaxyn.com` İngilizce sayfaya yönlenir (`public/index.html`).
+
+## Yapı formülleri
+`data/products.csv` içindeki `smiles` sütunundan çizilir:
+```
+pip install rdkit
+python3 scripts/draw_structures.py   # public/structures/<kod>.svg üretir, formül/MA kontrolü yapar
+```

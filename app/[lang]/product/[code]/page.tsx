@@ -32,6 +32,7 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
       <div className="two-col">
         <div>
           <h1 className="page-title">{p.name[lang]}</h1>
+          {p.structure && <img className="structure-lg" src={p.structure} alt={`${p.name[lang]}: ${d.structure}`} />}
           <p className="lead-dark">{p.description[lang]}</p>
           <dl className="specs">
             {specs.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}

@@ -15,6 +15,7 @@ export function Header({ lang, d }: { lang: Lang; d: Dict }) {
   const count = items.reduce((n, x) => n + x.qty, 0);
   const nav = [
     ['catalog', d.nav.catalog],
+    ['catalog/radical-initiators', d.nav.initiators],
     ['custom-synthesis', d.nav.synthesis],
     ['consulting', d.nav.consulting],
     ['about', d.nav.about],

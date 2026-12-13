@@ -11,6 +11,8 @@ export type Product = {
   name: Record<Lang, string>;
   description: Record<Lang, string>;
   cas: string;
+  smiles: string;
+  structure: string | null;
   formula: string;
   mw: string;
   purity: string;
@@ -40,6 +42,8 @@ export function getProducts(): Product[] {
       name: { tr: r.name_tr, en: r.name_en || r.name_tr },
       description: { tr: r.description_tr, en: r.description_en || r.description_tr },
       cas: r.cas,
+      smiles: r.smiles || '',
+      structure: r.smiles ? `/structures/${r.code.toLowerCase()}.svg` : null,
       formula: r.formula,
       mw: r.mw,
       purity: r.purity,
