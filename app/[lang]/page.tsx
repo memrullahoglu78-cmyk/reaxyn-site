@@ -3,6 +3,7 @@ import { getCategories, getProducts } from '@/lib/catalog';
 import { t, type Lang } from '@/lib/i18n';
 import { toCard } from '@/lib/view';
 import { ProductCard } from '@/components/ProductCard';
+import { Logo } from '@/components/Logo';
 
 export default async function Home({ params }: { params: Promise<{ lang: Lang }> }) {
   const { lang } = await params;
@@ -27,21 +28,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
               <Link href={`/${lang}/consulting/`} className="muted-link">{d.ctaConsulting}</Link>
             </div>
           </div>
-          <svg className="hero-art" viewBox="0 0 360 320" role="img" aria-label="Molecule">
-            <g fill="none" stroke="#475569" strokeWidth="2.5">
-              <polygon points="120,60 172,90 172,150 120,180 68,150 68,90" />
-              <polygon points="172,150 224,120 276,150 276,210 224,240 172,210" />
-              <line x1="120" y1="60" x2="120" y2="14" /><line x1="276" y1="210" x2="322" y2="236" />
-              <line x1="224" y1="240" x2="224" y2="290" /><line x1="80" y1="96" x2="80" y2="144" />
-              <line x1="186" y1="208" x2="186" y2="156" />
-            </g>
-            <g fill="none" stroke="var(--accent)" strokeWidth="3">
-              <line x1="236" y1="128" x2="270" y2="148" /><line x1="236" y1="232" x2="270" y2="212" />
-            </g>
-            <circle cx="120" cy="14" r="9" fill="var(--accent)" />
-            <circle cx="322" cy="236" r="9" fill="#FDBA74" />
-            <circle cx="224" cy="290" r="9" fill="#94A3B8" />
-          </svg>
+          <div className="hero-art"><Logo height={260} color="#94A3B8" dotColor="var(--accent)" title="REAXYN" /></div>
         </div>
       </section>
 

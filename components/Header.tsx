@@ -23,7 +23,7 @@ export function Header({ lang, d }: { lang: Lang; d: Dict }) {
   return (
     <header className="site-header">
       <div className="container header-row">
-        <Link href={`/${lang}/`} className="brand"><Logo /><span>REAXYN</span></Link>
+        <Link href={`/${lang}/`} className="brand"><Logo height={40} dotColor="var(--accent)" /><span>REAXYN</span></Link>
         <button className="menu-btn" aria-expanded={open} aria-controls="main-nav" onClick={() => setOpen(!open)}>{d.menu}</button>
         <nav id="main-nav" aria-label={d.menu} className={open ? 'nav open' : 'nav'}>
           {nav.map(([slug, label]) => (

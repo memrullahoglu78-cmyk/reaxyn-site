@@ -1,4 +1,5 @@
 'use client';
+import { Logo } from './Logo';
 import { useQuote } from './QuoteProvider';
 import { RequestForm, Field } from './RequestForm';
 import type { Dict } from '@/lib/i18n';
@@ -8,7 +9,7 @@ export function QuotePage({ d, email }: { d: Dict; email: string }) {
   return (
     <div className="two-col">
       <div>
-        {items.length === 0 ? <p className="empty">{d.quoteEmpty}</p> : (
+        {items.length === 0 ? <div className="empty"><span className="empty-mark"><Logo height={56} /></span>{d.quoteEmpty}</div> : (
           <div className="table-wrap">
             <table className="table">
               <thead><tr><th>{d.catNo}</th><th>{d.product}</th><th>{d.packSize}</th><th>{d.quantity}</th><th><span className="sr-only">{d.remove}</span></th></tr></thead>
