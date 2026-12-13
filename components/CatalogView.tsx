@@ -19,8 +19,24 @@ export function CatalogView({ lang, category }: { lang: Lang; category?: string 
           products: products.filter((p) => p.category === c.slug).map((p) => ({ code: p.code, cas: p.cas, structure: p.structure, name: p.name[lang].split(' (')[0] })),
         }))} />
       <div className="catalog-main">
-        <h1 className="page-title">{current ? current.name[lang] : d.nav.catalog}</h1>
-        {current && <p className="muted">{current.desc[lang]}</p>}
+        {current?.image ? (
+          <figure className="cat-banner">
+            <img src={current.image} alt="" />
+            <div className="cat-banner-text">
+              <h1 className="page-title">{current.name[lang]}</h1>
+              <p>{current.desc[lang]}</p>
+              {current.apps[lang].length > 0 && (
+                <ul className="apps" aria-label={d.applications}>{current.apps[lang].map((a) => <li key={a}>{a}</li>)}</ul>
+              )}
+            </div>
+            <figcaption>{d.illustrationNote}</figcaption>
+          </figure>
+        ) : (
+          <>
+            <h1 className="page-title">{current ? current.name[lang] : d.nav.catalog}</h1>
+            {current && <p className="muted">{current.desc[lang]}</p>}
+          </>
+        )}
         <CatalogBrowser items={items} lang={lang} labels={d} />
       </div>
     </div>

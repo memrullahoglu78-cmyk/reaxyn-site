@@ -88,7 +88,11 @@ function home() {
     <div class="hero-links"><a href="${href(['synthesis'])}">${esc(t.ctaSynthesis)}</a><a href="${href(['consulting'])}" class="muted-link">${esc(t.ctaConsulting)}</a></div>
     </div><div class="hero-art">${LOGO(260, '#94A3B8', 'var(--accent)')}</div></div></section>
   <section class="container section"><div class="section-head"><h2>${esc(t.categories)}</h2><a href="${href(['catalog'])}" class="accent-link">${esc(t.allCatalog)}</a></div>
-    <div class="grid cats">${D.categories.map((c) => `<a href="${href(['catalog', c.slug])}" class="card cat-card"><div class="title">${esc(c.name[lang])}</div><div class="muted">${esc(c.desc[lang])}</div></a>`).join('')}</div></section>
+    <div class="grid cats">${D.categories.map((c) => `<a href="${href(['catalog', c.slug])}" class="card cat-card${c.image ? ' has-img' : ''}">${c.image ? `<img src="${c.image}" alt="" class="cat-img">` : ''}<div class="title">${esc(c.name[lang])}</div><div class="muted">${esc(c.desc[lang])}</div></a>`).join('')}</div></section>
+  <section class="fluo-band"><img src="${D.homeFluo}" alt="" class="fluo-bg"><div class="container fluo-content">
+    <p class="kicker light">${esc(t.fluoKicker)}</p><h2>${esc(t.fluoTitle)}</h2><p class="fluo-text">${esc(t.fluoText)}</p>
+    <ul class="apps">${(D.categories.find((c) => c.slug === 'fluorescent-dyes') || { apps: { tr: [], en: [] } }).apps[lang].map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
+    <a href="${href(['catalog', 'fluorescent-dyes'])}" class="btn accent">${esc(t.fluoCta)}</a><p class="fluo-note">${esc(t.illustrationNote)}</p></div></section>
   <section class="container section"><h2>${esc(t.featured)}</h2><div class="grid products">${D.products.slice(0, 4).map(card).join('')}</div></section>
   <section class="band"><div class="container grid services">
     <div class="service"><p class="kicker">${esc(t.synthesisKicker)}</p><h3>${esc(t.synthesisTitle)}</h3><p class="muted">${esc(t.synthesisText)}</p><a href="${href(['synthesis'])}" class="btn accent">${esc(t.synthesisCta)}</a></div>
@@ -110,7 +114,8 @@ function catalog(slug) {
       ${open ? `<ul class="cat-products">${ps.length ? '' : `<li class="muted small">${esc(t.menuEmpty)}</li>`}${ps.map((p) => `<li><a href="${href(['product', p.code.toLowerCase()])}">${esc(short(p))}</a></li>`).join('')}${ps.length && (!cur || c.slug !== cur.slug) ? `<li><a href="${href(['catalog', c.slug])}" class="see-all">${esc(t.seeAll)}</a></li>` : ''}</ul>` : ''}</div>`;
     }).join('')}</aside>`;
   return `<div class="container section catalog">${side}<div class="catalog-main">
-    <h1 class="page-title">${esc(cur ? cur.name[lang] : t.nav.catalog)}</h1>${cur ? `<p class="muted">${esc(cur.desc[lang])}</p>` : ''}
+    ${cur && cur.image ? `<figure class="cat-banner"><img src="${cur.image}" alt=""><div class="cat-banner-text"><h1 class="page-title">${esc(cur.name[lang])}</h1><p>${esc(cur.desc[lang])}</p>${cur.apps[lang].length ? `<ul class="apps">${cur.apps[lang].map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div><figcaption>${esc(t.illustrationNote)}</figcaption></figure>`
+      : `<h1 class="page-title">${esc(cur ? cur.name[lang] : t.nav.catalog)}</h1>${cur ? `<p class="muted">${esc(cur.desc[lang])}</p>` : ''}`}
     <label for="catalog-search" class="sr-only">${esc(t.search)}</label>
     <input id="catalog-search" class="input" type="search" value="${esc(searchQ)}" placeholder="${esc(t.searchPlaceholder)}">
     <div id="results"></div></div></div>`;

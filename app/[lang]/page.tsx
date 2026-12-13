@@ -36,10 +36,23 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         <div className="section-head"><h2>{d.categories}</h2><Link href={`/${lang}/catalog/`} className="accent-link">{d.allCatalog}</Link></div>
         <div className="grid cats">
           {cats.map((c) => (
-            <Link key={c.slug} href={`/${lang}/catalog/${c.slug}/`} className="card cat-card">
+            <Link key={c.slug} href={`/${lang}/catalog/${c.slug}/`} className={c.image ? 'card cat-card has-img' : 'card cat-card'}>
+              {c.image && <img src={c.image} alt="" className="cat-img" />}
               <div className="title">{c.name[lang]}</div><div className="muted">{c.desc[lang]}</div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="fluo-band">
+        <img src="/illustrations/fluorescent-cells-home.svg" alt="" className="fluo-bg" />
+        <div className="container fluo-content">
+          <p className="kicker light">{d.fluoKicker}</p>
+          <h2>{d.fluoTitle}</h2>
+          <p className="fluo-text">{d.fluoText}</p>
+          <ul className="apps">{(cats.find((c) => c.slug === 'fluorescent-dyes')?.apps[lang] ?? []).map((a) => <li key={a}>{a}</li>)}</ul>
+          <Link href={`/${lang}/catalog/fluorescent-dyes/`} className="btn accent">{d.fluoCta}</Link>
+          <p className="fluo-note">{d.illustrationNote}</p>
         </div>
       </section>
 

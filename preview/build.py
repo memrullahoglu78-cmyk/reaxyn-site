@@ -3,7 +3,11 @@ Run: node --experimental-strip-types --no-warnings preview/export-data.mts > /tm
 import base64, csv, json, os, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 meta = json.load(open(sys.argv[1]))
-cats = [{'slug': r['slug'], 'name': {'tr': r['name_tr'], 'en': r['name_en']}, 'desc': {'tr': r['desc_tr'], 'en': r['desc_en']}}
+def uri(rel):
+    return 'data:image/svg+xml;base64,' + base64.b64encode(open(os.path.join(root, 'public', rel.lstrip('/')), 'rb').read()).decode()
+cats = [{'slug': r['slug'], 'name': {'tr': r['name_tr'], 'en': r['name_en']}, 'desc': {'tr': r['desc_tr'], 'en': r['desc_en']},
+         'image': uri(r['image']) if r.get('image') else None,
+         'apps': {'tr': [a for a in (r.get('apps_tr') or '').split('|') if a], 'en': [a for a in (r.get('apps_en') or '').split('|') if a]}}
         for r in csv.DictReader(open(os.path.join(root, 'data/categories.csv'), encoding='utf-8'))]
 prods = []
 for r in csv.DictReader(open(os.path.join(root, 'data/products.csv'), encoding='utf-8')):
@@ -17,7 +21,7 @@ for r in csv.DictReader(open(os.path.join(root, 'data/products.csv'), encoding='
                   'cas': r['cas'], 'formula': r['formula'], 'mw': r['mw'], 'purity': r['purity'], 'svg': svg,
                   'restricted': r['restricted'].lower() in ('1', 'true', 'evet', 'yes'),
                   'sizes': [{'size': s, 'price': float(prices[i].replace(',', '.')) if i < len(prices) and prices[i] else None, 'currency': cur} for i, s in enumerate(sizes)]})
-data = {'dict': meta['dict'], 'company': meta['company'], 'categories': cats, 'products': prods}
+data = {'dict': meta['dict'], 'company': meta['company'], 'categories': cats, 'products': prods, 'homeFluo': uri('illustrations/fluorescent-cells-home.svg')}
 css = open(os.path.join(root, 'app/globals.css'), encoding='utf-8').read()
 css += '\n.preview-bar{background:#FDBA74;color:#0B1F33;text-align:center;font-size:13px;font-weight:600;padding:6px}\n.site-header{top:0}\n'
 js = open(os.path.join(root, 'preview/app.js'), encoding='utf-8').read()
