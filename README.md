@@ -29,3 +29,10 @@ npm start       # out/ klasörünü yerelde gösterir
 pip install rdkit
 python3 scripts/draw_structures.py   # public/structures/<kod>.svg üretir, formül/MA kontrolü yapar
 ```
+
+## Tıklanabilir önizleme (yayından önce)
+Tek dosyalık önizleme, sitenin verisinden ve metinlerinden üretilir:
+```
+node --experimental-strip-types --no-warnings preview/export-data.mts > /tmp/dict.json
+python3 preview/build.py /tmp/dict.json   # preview/dist/index.html
+```
