@@ -11,7 +11,7 @@ export function toCard(p: Product, lang: Lang) {
     code: p.code,
     name: p.name[lang],
     cas: p.cas,
-    purity: p.purity,
+    purity: p.purity[lang],
     structure: p.structure,
     sizes: p.sizes.map((s) => s.size),
     fromPrice: cheapest ? `${cheapest.size}: ${formatPrice(cheapest.price, lang, cheapest.currency)}` : t(lang).onRequest,

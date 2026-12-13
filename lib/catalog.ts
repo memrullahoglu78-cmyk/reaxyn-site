@@ -15,7 +15,7 @@ export type Product = {
   structure: string | null;
   formula: string;
   mw: string;
-  purity: string;
+  purity: Record<Lang, string>;
   sizes: PackSize[];
   restricted: boolean;
 };
@@ -49,7 +49,7 @@ export function getProducts(): Product[] {
       structure: r.smiles ? `/structures/${r.code.toLowerCase()}.svg` : null,
       formula: r.formula,
       mw: r.mw,
-      purity: r.purity,
+      purity: { tr: r.purity, en: r.purity_en || r.purity },
       sizes: sizes.map((size, i) => ({ size, price: prices[i] ? Number(prices[i].replace(',', '.')) : null, currency })),
       restricted: /^(1|true|evet|yes)$/i.test(r.restricted || ''),
     };

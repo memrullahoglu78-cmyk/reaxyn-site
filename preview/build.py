@@ -19,7 +19,7 @@ for r in csv.DictReader(open(os.path.join(root, 'data/products.csv'), encoding='
     svg = 'data:image/svg+xml;base64,' + base64.b64encode(open(svgp, 'rb').read()).decode() if r.get('smiles') and os.path.exists(svgp) else None
     prods.append({'code': r['code'], 'category': r['category'], 'name': {'tr': r['name_tr'], 'en': r['name_en'] or r['name_tr']},
                   'description': {'tr': r['description_tr'], 'en': r['description_en'] or r['description_tr']},
-                  'cas': r['cas'], 'formula': r['formula'], 'mw': r['mw'], 'purity': r['purity'], 'svg': svg,
+                  'cas': r['cas'], 'formula': r['formula'], 'mw': r['mw'], 'purity': {'tr': r['purity'], 'en': r.get('purity_en') or r['purity']}, 'svg': svg,
                   'restricted': r['restricted'].lower() in ('1', 'true', 'evet', 'yes'),
                   'sizes': [{'size': s, 'price': float(prices[i].replace(',', '.')) if i < len(prices) and prices[i] else None, 'currency': cur} for i, s in enumerate(sizes)]})
 data = {'dict': meta['dict'], 'company': meta['company'], 'categories': cats, 'products': prods, 'homeFluo': uri('illustrations/fluorescent-cells-home.svg')}

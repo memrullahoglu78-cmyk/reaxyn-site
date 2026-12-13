@@ -22,7 +22,7 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
   if (!p) notFound();
   const d = t(lang);
   const cat = getCategories().find((c) => c.slug === p.category);
-  const specs: [string, string][] = [[d.catNo, p.code], [d.cas, p.cas], [d.formula, p.formula], [d.mw, p.mw ? `${p.mw} g/mol` : ''], [d.purity, p.purity]];
+  const specs: [string, string][] = [[d.catNo, p.code], [d.cas, p.cas], [d.formula, p.formula], [d.mw, p.mw ? `${p.mw} g/mol` : ''], [d.purity, p.purity[lang]]];
   return (
     <div className="container section">
       <nav className="crumbs" aria-label="breadcrumb">

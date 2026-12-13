@@ -76,7 +76,7 @@ function footer() {
 const card = (p) => `<a href="${href(['product', p.code.toLowerCase()])}" class="card product-card">
   ${p.svg ? `<img class="structure" src="${p.svg}" alt="">` : ''}
   <div class="code">${esc(p.code)}</div><div class="title">${esc(pname(p))}</div>
-  <div class="meta">${esc(d().cas)}: ${esc(p.cas)}<br>${esc(d().purity)}: ${esc(p.purity)}</div>
+  <div class="meta">${esc(d().cas)}: ${esc(p.cas)}<br>${esc(d().purity)}: ${esc(p.purity[lang])}</div>
   <div class="chips">${p.sizes.map((s) => `<span class="chip">${esc(s.size)}</span>`).join('')}</div>
   <div class="from-price">${fromPrice(p)}</div></a>`;
 
@@ -134,7 +134,7 @@ function product(code) {
   if (!p) return notFound();
   const cat = D.categories.find((c) => c.slug === p.category);
   if (!pickSize || !p.sizes.some((s) => s.size === pickSize)) pickSize = p.sizes[0] && p.sizes[0].size;
-  const specs = [[t.catNo, p.code], [t.cas, p.cas], [t.formula, p.formula], [t.mw, p.mw ? p.mw + ' g/mol' : ''], [t.purity, p.purity]].filter((x) => x[1]);
+  const specs = [[t.catNo, p.code], [t.cas, p.cas], [t.formula, p.formula], [t.mw, p.mw ? p.mw + ' g/mol' : ''], [t.purity, p.purity[lang]]].filter((x) => x[1]);
   return `<div class="container section"><nav class="crumbs"><a href="${href(['catalog'])}">${esc(t.nav.catalog)}</a>${cat ? ` / <a href="${href(['catalog', cat.slug])}">${esc(cat.name[lang])}</a>` : ''}</nav>
     <div class="two-col"><div><h1 class="page-title">${esc(pname(p))}</h1>
       ${p.svg ? `<img class="structure-lg" src="${p.svg}" alt="${esc(pname(p))}: ${esc(t.structure)}">` : ''}
