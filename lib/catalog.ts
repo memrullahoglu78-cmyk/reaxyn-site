@@ -3,7 +3,7 @@ import path from 'node:path';
 import { parseCsv } from './csv';
 import type { Lang } from './i18n';
 
-export type Category = { slug: string; name: Record<Lang, string>; desc: Record<Lang, string>; image: string | null; apps: Record<Lang, string[]> };
+export type Category = { slug: string; name: Record<Lang, string>; desc: Record<Lang, string>; image: Record<Lang, string> | null; apps: Record<Lang, string[]> };
 export type PackSize = { size: string; price: number | null; currency: string };
 export type Product = {
   code: string;
@@ -28,7 +28,7 @@ export function getCategories(): Category[] {
     slug: r.slug,
     name: { tr: r.name_tr, en: r.name_en },
     desc: { tr: r.desc_tr, en: r.desc_en },
-    image: r.image || null,
+    image: r.image ? { tr: r.image.replace('{lang}', 'tr'), en: r.image.replace('{lang}', 'en') } : null,
     apps: { tr: (r.apps_tr || '').split('|').filter(Boolean), en: (r.apps_en || '').split('|').filter(Boolean) },
   }));
 }

@@ -37,7 +37,7 @@ export default async function Home({ params }: { params: Promise<{ lang: Lang }>
         <div className="grid cats">
           {cats.map((c) => (
             <Link key={c.slug} href={`/${lang}/catalog/${c.slug}/`} className={c.image ? 'card cat-card has-img' : 'card cat-card'}>
-              {c.image && <img src={c.image} alt="" className="cat-img" />}
+              {c.image && <img src={c.image[lang]} alt="" className="cat-img" />}
               <div className="title">{c.name[lang]}</div><div className="muted">{c.desc[lang]}</div>
             </Link>
           ))}

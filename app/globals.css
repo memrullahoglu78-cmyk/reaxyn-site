@@ -110,16 +110,18 @@ h2{font-size:34px;margin:0 0 28px}
 .fluo-note{font-size:12px;color:#94A3B8;margin:24px 0 0}
 /* category banner */
 .cat-banner{position:relative;margin:0 0 24px;border-radius:16px;overflow:hidden;background:#03070F;color:#fff}
-.cat-banner img{display:block;width:100%;height:300px;object-fit:cover;opacity:.9}
-.cat-banner-text{position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(90deg,rgba(3,7,15,.9) 0%,rgba(3,7,15,.55) 55%,rgba(3,7,15,0) 100%)}
+.cat-banner{min-height:300px;display:flex}
+.cat-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:.95}
+.cat-banner-text{position:relative;width:100%;padding:32px 52% 32px 32px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(90deg,rgba(3,7,15,.92) 0%,rgba(3,7,15,.75) 42%,rgba(3,7,15,0) 60%)}
+.cat-banner .page-title{line-height:1.1}
 .cat-banner-text p{margin:0 0 14px;max-width:520px;color:#E2E8F0}
 .cat-banner figcaption{position:absolute;right:12px;top:10px;font-size:12px;color:#CBD5E1;background:rgba(3,7,15,.6);padding:4px 8px;border-radius:6px;max-width:60%}
 .apps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .apps li{font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.06)}
 .cat-card.has-img{padding-top:0;overflow:hidden}
-.cat-img{display:block;width:calc(100% + 44px);margin:0 -22px 16px;height:96px;object-fit:cover}
+.cat-img{display:block;width:calc(100% + 44px);margin:0 -22px 16px;height:96px;object-fit:cover;object-position:right center}
 @media (max-width:700px){.catalog-main{order:-1}}
-@media (max-width:640px){.cat-banner img{height:380px}.cat-banner figcaption{position:static;display:block;max-width:none;border-radius:0}}
+@media (max-width:760px){.cat-banner{flex-direction:column}.cat-banner img{position:static;height:220px}.cat-banner-text{padding:24px;background:#03070F}.cat-banner figcaption{position:static;display:block;max-width:none;border-radius:0}}
 /* product + forms */
 .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px;align-items:start}
 .crumbs{font-size:14px;color:var(--muted);margin-bottom:20px}

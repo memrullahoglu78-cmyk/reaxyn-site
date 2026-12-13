@@ -21,7 +21,7 @@ export function CatalogView({ lang, category }: { lang: Lang; category?: string 
       <div className="catalog-main">
         {current?.image ? (
           <figure className="cat-banner">
-            <img src={current.image} alt="" />
+            <img src={current.image[lang]} alt="" />
             <div className="cat-banner-text">
               <h1 className="page-title">{current.name[lang]}</h1>
               <p>{current.desc[lang]}</p>
@@ -29,7 +29,7 @@ export function CatalogView({ lang, category }: { lang: Lang; category?: string 
                 <ul className="apps" aria-label={d.applications}>{current.apps[lang].map((a) => <li key={a}>{a}</li>)}</ul>
               )}
             </div>
-            <figcaption>{d.illustrationNote}</figcaption>
+            {current.slug === 'fluorescent-dyes' && <figcaption>{d.illustrationNote}</figcaption>}
           </figure>
         ) : (
           <>
