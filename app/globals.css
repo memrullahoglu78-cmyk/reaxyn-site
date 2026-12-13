@@ -83,8 +83,17 @@ h2{font-size:34px;margin:0 0 28px}
 .step-num{font-size:40px;font-weight:700;color:var(--accent)}.step-title{font-size:18px;font-weight:600;margin:6px 0}
 /* catalog */
 .catalog{display:flex;flex-wrap:wrap;gap:40px}
-.cat-nav{flex:0 0 220px;display:flex;flex-direction:column;gap:4px}
-.cat-nav a{padding:10px 12px;border-radius:8px}.cat-nav a.active{background:var(--ink);color:#fff}
+.cat-nav{flex:0 0 260px;display:flex;flex-direction:column;gap:4px}
+.cat-row{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;text-align:left;font:500 15px Inter,sans-serif;color:var(--ink);padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px}
+.cat-row:hover{background:var(--soft)}
+.cat-row.active,.cat-row.current{background:var(--ink);color:#fff}
+.cat-meta{display:flex;align-items:center;gap:6px;font-size:12px;opacity:.75}
+.chev.up{transform:rotate(180deg)}
+.cat-products{list-style:none;margin:4px 0 8px;padding:0 0 0 14px;border-left:2px solid var(--line);margin-left:14px}
+.cat-products li{font-size:14px}
+.cat-products a{display:block;padding:7px 8px;border-radius:6px}
+.cat-products a:hover{background:var(--soft)}
+.cat-products .see-all{color:var(--accent);font-weight:600}
 .catalog-main{flex:999 1 560px;min-width:0}
 .page-title{font-size:clamp(30px,4vw,42px);margin:0 0 12px}
 .input,.field input,.field textarea{width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:12px 14px;font:16px Inter,sans-serif}
