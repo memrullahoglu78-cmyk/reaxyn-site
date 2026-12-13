@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: { params: Promise<{ lang: 
         </div>
         <div className="panel">
           <AddToQuote code={p.code} name={p.name[lang]}
-            sizes={p.sizes.map((s) => ({ size: s.size, price: formatPrice(s.priceTry, lang) }))}
+            sizes={p.sizes.map((s) => ({ size: s.size, price: formatPrice(s.price, lang, s.currency) }))}
             labels={{ add: d.addToQuote, added: d.added, packSize: d.packSize }} />
         </div>
       </div>

@@ -5,7 +5,8 @@ Next.js ile yazılmış, statik olarak derlenen iki dilli (TR/EN) katalog ve tek
 ## Ürünleri yönetmek
 - `data/products.csv`: her satır bir ürün. Excel'de açılıp düzenlenebilir (UTF-8 CSV olarak kaydedin).
   - `sizes`: ambalajlar `|` ile ayrılır (ör. `1 g|5 g|25 g`)
-  - `prices_try`: aynı sırayla TL fiyatlar; boş bırakılırsa "Teklif ile" görünür
+  - `prices`: aynı sırayla fiyatlar; boş bırakılırsa "Teklif ile" görünür
+  - `currency`: para birimi (EUR, USD veya TRY)
   - `restricted`: `evet` yazılırsa satış kısıtı uyarısı çıkar
 - `data/categories.csv`: kategoriler.
 - İletişim bilgileri ve tüm metinler: `lib/i18n.ts`.

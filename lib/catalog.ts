@@ -4,7 +4,7 @@ import { parseCsv } from './csv';
 import type { Lang } from './i18n';
 
 export type Category = { slug: string; name: Record<Lang, string>; desc: Record<Lang, string> };
-export type PackSize = { size: string; priceTry: number | null };
+export type PackSize = { size: string; price: number | null; currency: string };
 export type Product = {
   code: string;
   category: string;
@@ -32,7 +32,8 @@ export function getCategories(): Category[] {
 export function getProducts(): Product[] {
   return read('products.csv').map((r) => {
     const sizes = r.sizes.split('|').map((s) => s.trim()).filter(Boolean);
-    const prices = (r.prices_try || '').split('|').map((p) => p.trim());
+    const prices = (r.prices || '').split('|').map((p) => p.trim());
+    const currency = (r.currency || 'EUR').toUpperCase();
     return {
       code: r.code,
       category: r.category,
@@ -42,7 +43,7 @@ export function getProducts(): Product[] {
       formula: r.formula,
       mw: r.mw,
       purity: r.purity,
-      sizes: sizes.map((size, i) => ({ size, priceTry: prices[i] ? Number(prices[i].replace(',', '.')) : null })),
+      sizes: sizes.map((size, i) => ({ size, price: prices[i] ? Number(prices[i].replace(',', '.')) : null, currency })),
       restricted: /^(1|true|evet|yes)$/i.test(r.restricted || ''),
     };
   });
