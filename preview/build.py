@@ -7,6 +7,7 @@ def uri(rel):
     return 'data:image/svg+xml;base64,' + base64.b64encode(open(os.path.join(root, 'public', rel.lstrip('/')), 'rb').read()).decode()
 cats = [{'slug': r['slug'], 'name': {'tr': r['name_tr'], 'en': r['name_en']}, 'desc': {'tr': r['desc_tr'], 'en': r['desc_en']},
          'image': {l: uri(r['image'].replace('{lang}', l)) for l in ('tr', 'en')} if r.get('image') else None,
+         'theme': 'light' if r.get('theme') == 'light' else 'dark',
          'apps': {'tr': [a for a in (r.get('apps_tr') or '').split('|') if a], 'en': [a for a in (r.get('apps_en') or '').split('|') if a]}}
         for r in csv.DictReader(open(os.path.join(root, 'data/categories.csv'), encoding='utf-8'))]
 prods = []

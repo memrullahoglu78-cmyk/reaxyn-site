@@ -20,7 +20,7 @@ export function CatalogView({ lang, category }: { lang: Lang; category?: string 
         }))} />
       <div className="catalog-main">
         {current?.image ? (
-          <figure className="cat-banner">
+          <figure className={current.theme === 'light' ? 'cat-banner light' : 'cat-banner'}>
             <img src={current.image[lang]} alt="" />
             <div className="cat-banner-text">
               <h1 className="page-title">{current.name[lang]}</h1>

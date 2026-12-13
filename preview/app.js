@@ -114,7 +114,7 @@ function catalog(slug) {
       ${open ? `<ul class="cat-products">${ps.length ? '' : `<li class="muted small">${esc(t.menuEmpty)}</li>`}${ps.map((p) => `<li><a href="${href(['product', p.code.toLowerCase()])}">${esc(short(p))}</a></li>`).join('')}${ps.length && (!cur || c.slug !== cur.slug) ? `<li><a href="${href(['catalog', c.slug])}" class="see-all">${esc(t.seeAll)}</a></li>` : ''}</ul>` : ''}</div>`;
     }).join('')}</aside>`;
   return `<div class="container section catalog">${side}<div class="catalog-main">
-    ${cur && cur.image ? `<figure class="cat-banner"><img src="${cur.image[lang]}" alt=""><div class="cat-banner-text"><h1 class="page-title">${esc(cur.name[lang])}</h1><p>${esc(cur.desc[lang])}</p>${cur.apps[lang].length ? `<ul class="apps">${cur.apps[lang].map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>${cur.slug === 'fluorescent-dyes' ? `<figcaption>${esc(t.illustrationNote)}</figcaption>` : ''}</figure>`
+    ${cur && cur.image ? `<figure class="cat-banner${cur.theme === 'light' ? ' light' : ''}"><img src="${cur.image[lang]}" alt=""><div class="cat-banner-text"><h1 class="page-title">${esc(cur.name[lang])}</h1><p>${esc(cur.desc[lang])}</p>${cur.apps[lang].length ? `<ul class="apps">${cur.apps[lang].map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}</div>${cur.slug === 'fluorescent-dyes' ? `<figcaption>${esc(t.illustrationNote)}</figcaption>` : ''}</figure>`
       : `<h1 class="page-title">${esc(cur ? cur.name[lang] : t.nav.catalog)}</h1>${cur ? `<p class="muted">${esc(cur.desc[lang])}</p>` : ''}`}
     <label for="catalog-search" class="sr-only">${esc(t.search)}</label>
     <input id="catalog-search" class="input" type="search" value="${esc(searchQ)}" placeholder="${esc(t.searchPlaceholder)}">
