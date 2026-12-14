@@ -1,0 +1,11 @@
+// Cloudflare Workers ayarı: siteyi derler (npm run build -> out/) ve out/ klasörünü statik site olarak yayınlar.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "reaxyn-site",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
