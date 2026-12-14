@@ -22,7 +22,7 @@ for r in csv.DictReader(open(os.path.join(root, 'data/products.csv'), encoding='
                   'cas': r['cas'], 'formula': r['formula'], 'mw': r['mw'], 'purity': {'tr': r['purity'], 'en': r.get('purity_en') or r['purity']}, 'svg': svg,
                   'restricted': r['restricted'].lower() in ('1', 'true', 'evet', 'yes'),
                   'sizes': [{'size': s, 'price': float(prices[i].replace(',', '.')) if i < len(prices) and prices[i] else None, 'currency': cur} for i, s in enumerate(sizes)]})
-data = {'dict': meta['dict'], 'company': meta['company'], 'categories': cats, 'products': prods, 'homeFluo': uri('illustrations/fluorescent-cells-home.svg')}
+data = {'dict': meta['dict'], 'company': meta['company'], 'version': meta.get('version', ''), 'categories': cats, 'products': prods, 'homeFluo': uri('illustrations/fluorescent-cells-home.svg')}
 css = open(os.path.join(root, 'app/globals.css'), encoding='utf-8').read()
 css += '\n.preview-bar{background:#FDBA74;color:#0B1F33;text-align:center;font-size:13px;font-weight:600;padding:6px}\n.site-header{top:0}\n'
 js = open(os.path.join(root, 'preview/app.js'), encoding='utf-8').read()

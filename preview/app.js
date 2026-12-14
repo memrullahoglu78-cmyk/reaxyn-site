@@ -67,7 +67,7 @@ function header() {
 function footer() {
   const t = d();
   return `<footer class="site-footer"><div class="container footer-row">
-    <div><div class="footer-brand">${LOGO(30, '#FFFFFF', '#FDBA74')}<span>REAXYN</span></div><div>Fine chemicals, custom synthesis &amp; consulting</div></div>
+    <div><div class="footer-brand">${LOGO(30, '#FFFFFF', '#FDBA74')}<span>REAXYN</span></div><div>Fine chemicals, custom synthesis &amp; consulting</div><div class="site-version">${esc(t.version)} ${esc(D.version)}</div></div>
     <div><div class="footer-head">${esc(t.contactTitle)}</div><div>${esc(D.company.email)} · ${esc(D.company.phone)}</div><div>${esc(D.company.address)}</div></div>
     <div><div class="footer-head">${esc(t.legal)}</div>${Object.entries(t.legalDocs).map(([k, v]) => `<div><a href="${href(['legal', k])}">${esc(v)}</a></div>`).join('')}</div>
   </div></footer>`;

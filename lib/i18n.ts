@@ -3,6 +3,8 @@ export type Lang = (typeof langs)[number];
 export const isLang = (x: string): x is Lang => (langs as readonly string[]).includes(x);
 
 // Site-wide contact details. Fill these in before going live.
+export const SITE_VERSION = '0.01';
+
 export const company = {
   email: 'info@reaxyn.com.tr',
   phone: '[TELEFON]',
@@ -90,6 +92,7 @@ const tr = {
   legal: 'Yasal',
   legalDocs: { kvkk: 'KVKK aydınlatma metni', 'distance-sales': 'Mesafeli satış sözleşmesi', terms: 'Satış koşulları' },
   legalPlaceholder: 'Bu metin hukuki danışmanınız tarafından hazırlanıp buraya eklenecektir.',
+  version: 'Sürüm',
   menu: 'Menü',
   language: 'Dil',
 };
@@ -177,6 +180,7 @@ const en: Dict = {
   legal: 'Legal',
   legalDocs: { kvkk: 'Privacy notice (KVKK)', 'distance-sales': 'Distance sales agreement', terms: 'Terms of sale' },
   legalPlaceholder: 'This text will be prepared by your legal advisor and added here.',
+  version: 'Version',
   menu: 'Menu',
   language: 'Language',
 };

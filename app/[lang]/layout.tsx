@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Logo } from '@/components/Logo';
 import { QuoteProvider } from '@/components/QuoteProvider';
-import { company, isLang, langs, t } from '@/lib/i18n';
+import { company, isLang, langs, SITE_VERSION, t } from '@/lib/i18n';
 import { getCategories, getProducts } from '@/lib/catalog';
 import '../globals.css';
 
@@ -47,7 +47,7 @@ export default async function LangLayout({ children, params }: { children: React
           <main>{children}</main>
           <footer className="site-footer">
             <div className="container footer-row">
-              <div><div className="footer-brand"><Logo height={30} color="#FFFFFF" dotColor="#FDBA74" /><span>REAXYN</span></div><div>Fine chemicals, custom synthesis &amp; consulting</div></div>
+              <div><div className="footer-brand"><Logo height={30} color="#FFFFFF" dotColor="#FDBA74" /><span>REAXYN</span></div><div>Fine chemicals, custom synthesis &amp; consulting</div><div className="site-version">{d.version} {SITE_VERSION}</div></div>
               <div><div className="footer-head">{d.contactTitle}</div><div><a href={`mailto:${company.email}`}>{company.email}</a> · {company.phone}</div><div>{company.address}</div></div>
               <div>
                 <div className="footer-head">{d.legal}</div>
